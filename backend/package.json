@@ -1,0 +1,45 @@
+{
+  "name": "arbcopilot-backend",
+  "version": "1.0.0",
+  "description": "AI-Powered Arbitration & Dispute Resolution Protocol Backend",
+  "main": "index.ts",
+  "scripts": {
+    "start": "bun run index.ts",
+    "dev": "bun run --watch index.ts",
+    "build": "bun build index.ts --outdir ./dist --target bun",
+    "lint": "bun run --bun eslint .",
+    "type-check": "bun run tsc --noEmit"
+  },
+  "dependencies": {
+    "hono": "^4.6.3",
+    "@x402/hono": "^0.2.1",
+    "@x402/core": "^0.2.1", 
+    "@x402/evm": "^0.2.1",
+    "viem": "^2.21.1",
+    "dotenv": "^16.4.5",
+    "@selfxyz/core": "^1.0.0",
+    "@selfxyz/agent-sdk": "^1.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.5.4",
+    "typescript": "^5.6.2",
+    "eslint": "^9.9.1",
+    "@typescript-eslint/eslint-plugin": "^8.4.0",
+    "@typescript-eslint/parser": "^8.4.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "keywords": [
+    "arbitration",
+    "dispute-resolution", 
+    "ai-agents",
+    "blockchain",
+    "base-sepolia",
+    "celo",
+    "x402",
+    "micropayments"
+  ],
+  "author": "ARBCopilot Team",
+  "license": "MIT"
+}

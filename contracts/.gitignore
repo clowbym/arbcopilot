@@ -1,0 +1,27 @@
+# Compiler files
+cache/
+out/
+lib/
+
+# Foundry files
+broadcast/
+deployments/
+
+# Environment variables
+.env
+.env.local
+
+# Node modules (if using npm/yarn)
+node_modules/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE files
+.vscode/
+.idea/
+
+# Temporary files
+*.tmp
+*.log

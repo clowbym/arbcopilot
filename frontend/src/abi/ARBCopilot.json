@@ -1,0 +1,421 @@
+[
+  {
+    "type": "constructor",
+    "inputs": [],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "type": "function",
+    "name": "APPEAL_PERIOD",
+    "inputs": [],
+    "outputs": [{"name": "", "type": "uint256", "internalType": "uint256"}],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function", 
+    "name": "CONSENSUS_THRESHOLD_BASIS_POINTS",
+    "inputs": [],
+    "outputs": [{"name": "", "type": "uint256", "internalType": "uint256"}],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "name": "MIN_ARBITRATOR_STAKE", 
+    "inputs": [],
+    "outputs": [{"name": "", "type": "uint256", "internalType": "uint256"}],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "name": "PLATFORM_FEE_BASIS_POINTS",
+    "inputs": [],
+    "outputs": [{"name": "", "type": "uint256", "internalType": "uint256"}],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "name": "REVIEW_PERIOD",
+    "inputs": [],
+    "outputs": [{"name": "", "type": "uint256", "internalType": "uint256"}],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "name": "activeArbitrators",
+    "inputs": [{"name": "", "type": "uint256", "internalType": "uint256"}],
+    "outputs": [{"name": "", "type": "address", "internalType": "address"}],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "name": "appealDispute",
+    "inputs": [{"name": "_disputeId", "type": "uint256", "internalType": "uint256"}],
+    "outputs": [],
+    "stateMutability": "payable"
+  },
+  {
+    "type": "function",
+    "name": "arbitrators",
+    "inputs": [{"name": "", "type": "address", "internalType": "address"}],
+    "outputs": [
+      {"name": "agent", "type": "address", "internalType": "address"},
+      {"name": "stake", "type": "uint256", "internalType": "uint256"},
+      {"name": "totalCases", "type": "uint256", "internalType": "uint256"},
+      {"name": "correctVerdicts", "type": "uint256", "internalType": "uint256"},
+      {"name": "registered", "type": "bool", "internalType": "bool"}
+    ],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "name": "createDispute",
+    "inputs": [
+      {"name": "_partyB", "type": "address", "internalType": "address"},
+      {"name": "_paymentToken", "type": "address", "internalType": "contract IERC20"},
+      {"name": "_bondAmount", "type": "uint256", "internalType": "uint256"},
+      {"name": "_evidenceCID", "type": "string", "internalType": "string"}
+    ],
+    "outputs": [{"name": "", "type": "uint256", "internalType": "uint256"}],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "type": "function",
+    "name": "disputes",
+    "inputs": [{"name": "", "type": "uint256", "internalType": "uint256"}],
+    "outputs": [
+      {"name": "id", "type": "uint256", "internalType": "uint256"},
+      {"name": "partyA", "type": "address", "internalType": "address"},
+      {"name": "partyB", "type": "address", "internalType": "address"},
+      {"name": "paymentToken", "type": "address", "internalType": "contract IERC20"},
+      {"name": "bondAmount", "type": "uint256", "internalType": "uint256"},
+      {"name": "evidenceCID_A", "type": "string", "internalType": "string"},
+      {"name": "evidenceCID_B", "type": "string", "internalType": "string"},
+      {"name": "status", "type": "uint8", "internalType": "enum ARBCopilot.DisputeStatus"},
+      {"name": "deadline", "type": "uint256", "internalType": "uint256"},
+      {"name": "createdAt", "type": "uint256", "internalType": "uint256"},
+      {"name": "resolvedAt", "type": "uint256", "internalType": "uint256"},
+      {"name": "verdict", "type": "uint8", "internalType": "enum ARBCopilot.VerdictChoice"},
+      {"name": "appealDeadline", "type": "uint256", "internalType": "uint256"}
+    ],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "name": "disputeVotes",
+    "inputs": [
+      {"name": "", "type": "uint256", "internalType": "uint256"},
+      {"name": "", "type": "uint256", "internalType": "uint256"}
+    ],
+    "outputs": [
+      {"name": "agent", "type": "address", "internalType": "address"},
+      {"name": "choice", "type": "uint8", "internalType": "enum ARBCopilot.VerdictChoice"},
+      {"name": "reasoningCID", "type": "string", "internalType": "string"},
+      {"name": "timestamp", "type": "uint256", "internalType": "uint256"}
+    ],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "name": "expireDispute",
+    "inputs": [{"name": "_disputeId", "type": "uint256", "internalType": "uint256"}],
+    "outputs": [],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "type": "function",
+    "name": "getActiveArbitrators",
+    "inputs": [],
+    "outputs": [{"name": "", "type": "address[]", "internalType": "address[]"}],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "name": "getArbitratorCount",
+    "inputs": [],
+    "outputs": [{"name": "", "type": "uint256", "internalType": "uint256"}],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "name": "getDisputeVotes",
+    "inputs": [{"name": "_disputeId", "type": "uint256", "internalType": "uint256"}],
+    "outputs": [
+      {
+        "name": "",
+        "type": "tuple[]",
+        "internalType": "struct ARBCopilot.AgentVote[]",
+        "components": [
+          {"name": "agent", "type": "address", "internalType": "address"},
+          {"name": "choice", "type": "uint8", "internalType": "enum ARBCopilot.VerdictChoice"},
+          {"name": "reasoningCID", "type": "string", "internalType": "string"},
+          {"name": "timestamp", "type": "uint256", "internalType": "uint256"}
+        ]
+      }
+    ],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "name": "initialize",
+    "inputs": [{"name": "_platformTreasury", "type": "address", "internalType": "address"}],
+    "outputs": [],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "type": "function",
+    "name": "owner",
+    "inputs": [],
+    "outputs": [{"name": "", "type": "address", "internalType": "address"}],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "name": "platformTreasury",
+    "inputs": [],
+    "outputs": [{"name": "", "type": "address", "internalType": "address"}],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "name": "proxiableUUID",
+    "inputs": [],
+    "outputs": [{"name": "", "type": "bytes32", "internalType": "bytes32"}],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "name": "registerArbitrator",
+    "inputs": [
+      {"name": "_stakeToken", "type": "address", "internalType": "contract IERC20"},
+      {"name": "_stakeAmount", "type": "uint256", "internalType": "uint256"}
+    ],
+    "outputs": [],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "type": "function",
+    "name": "renounceOwnership",
+    "inputs": [],
+    "outputs": [],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "type": "function",
+    "name": "respondToDispute",
+    "inputs": [
+      {"name": "_disputeId", "type": "uint256", "internalType": "uint256"},
+      {"name": "_evidenceCID", "type": "string", "internalType": "string"}
+    ],
+    "outputs": [],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "type": "function",
+    "name": "submitVerdict",
+    "inputs": [
+      {"name": "_disputeId", "type": "uint256", "internalType": "uint256"},
+      {"name": "_choice", "type": "uint8", "internalType": "enum ARBCopilot.VerdictChoice"},
+      {"name": "_reasoningCID", "type": "string", "internalType": "string"}
+    ],
+    "outputs": [],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "type": "function",
+    "name": "transferOwnership",
+    "inputs": [{"name": "newOwner", "type": "address", "internalType": "address"}],
+    "outputs": [],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "type": "function",
+    "name": "unregisterArbitrator",
+    "inputs": [],
+    "outputs": [],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "type": "function",
+    "name": "updatePlatformTreasury",
+    "inputs": [{"name": "_newTreasury", "type": "address", "internalType": "address"}],
+    "outputs": [],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "type": "function",
+    "name": "upgradeToAndCall",
+    "inputs": [
+      {"name": "newImplementation", "type": "address", "internalType": "address"},
+      {"name": "data", "type": "bytes", "internalType": "bytes"}
+    ],
+    "outputs": [],
+    "stateMutability": "payable"
+  },
+  {
+    "type": "event",
+    "name": "ArbitratorRegistered",
+    "inputs": [
+      {"name": "agent", "type": "address", "indexed": true, "internalType": "address"},
+      {"name": "stake", "type": "uint256", "indexed": false, "internalType": "uint256"}
+    ],
+    "anonymous": false
+  },
+  {
+    "type": "event",
+    "name": "ArbitratorUnregistered",
+    "inputs": [
+      {"name": "agent", "type": "address", "indexed": true, "internalType": "address"},
+      {"name": "stakeReturned", "type": "uint256", "indexed": false, "internalType": "uint256"}
+    ],
+    "anonymous": false
+  },
+  {
+    "type": "event",
+    "name": "DisputeAppealed",
+    "inputs": [
+      {"name": "disputeId", "type": "uint256", "indexed": true, "internalType": "uint256"},
+      {"name": "appellant", "type": "address", "indexed": true, "internalType": "address"},
+      {"name": "appealBond", "type": "uint256", "indexed": false, "internalType": "uint256"}
+    ],
+    "anonymous": false
+  },
+  {
+    "type": "event",
+    "name": "DisputeCreated",
+    "inputs": [
+      {"name": "disputeId", "type": "uint256", "indexed": true, "internalType": "uint256"},
+      {"name": "partyA", "type": "address", "indexed": true, "internalType": "address"},
+      {"name": "partyB", "type": "address", "indexed": true, "internalType": "address"},
+      {"name": "paymentToken", "type": "address", "indexed": false, "internalType": "address"},
+      {"name": "bondAmount", "type": "uint256", "indexed": false, "internalType": "uint256"},
+      {"name": "evidenceCID_A", "type": "string", "indexed": false, "internalType": "string"}
+    ],
+    "anonymous": false
+  },
+  {
+    "type": "event",
+    "name": "DisputeExpired",
+    "inputs": [
+      {"name": "disputeId", "type": "uint256", "indexed": true, "internalType": "uint256"}
+    ],
+    "anonymous": false
+  },
+  {
+    "type": "event",
+    "name": "DisputeResolved",
+    "inputs": [
+      {"name": "disputeId", "type": "uint256", "indexed": true, "internalType": "uint256"},
+      {"name": "verdict", "type": "uint8", "indexed": false, "internalType": "enum ARBCopilot.VerdictChoice"},
+      {"name": "winner", "type": "address", "indexed": false, "internalType": "address"},
+      {"name": "winnerAmount", "type": "uint256", "indexed": false, "internalType": "uint256"},
+      {"name": "platformFee", "type": "uint256", "indexed": false, "internalType": "uint256"}
+    ],
+    "anonymous": false
+  },
+  {
+    "type": "event",
+    "name": "DisputeResponded",
+    "inputs": [
+      {"name": "disputeId", "type": "uint256", "indexed": true, "internalType": "uint256"},
+      {"name": "partyB", "type": "address", "indexed": true, "internalType": "address"},
+      {"name": "evidenceCID_B", "type": "string", "indexed": false, "internalType": "string"}
+    ],
+    "anonymous": false
+  },
+  {
+    "type": "event",
+    "name": "Initialized",
+    "inputs": [
+      {"name": "version", "type": "uint64", "indexed": false, "internalType": "uint64"}
+    ],
+    "anonymous": false
+  },
+  {
+    "type": "event",
+    "name": "OwnershipTransferred",
+    "inputs": [
+      {"name": "previousOwner", "type": "address", "indexed": true, "internalType": "address"},
+      {"name": "newOwner", "type": "address", "indexed": true, "internalType": "address"}
+    ],
+    "anonymous": false
+  },
+  {
+    "type": "event",
+    "name": "Upgraded",
+    "inputs": [
+      {"name": "implementation", "type": "address", "indexed": true, "internalType": "address"}
+    ],
+    "anonymous": false
+  },
+  {
+    "type": "event",
+    "name": "VerdictSubmitted",
+    "inputs": [
+      {"name": "disputeId", "type": "uint256", "indexed": true, "internalType": "uint256"},
+      {"name": "agent", "type": "address", "indexed": true, "internalType": "address"},
+      {"name": "choice", "type": "uint8", "indexed": false, "internalType": "enum ARBCopilot.VerdictChoice"},
+      {"name": "reasoningCID", "type": "string", "indexed": false, "internalType": "string"}
+    ],
+    "anonymous": false
+  },
+  {
+    "type": "error",
+    "name": "AddressEmptyCode",
+    "inputs": [{"name": "target", "type": "address", "internalType": "address"}]
+  },
+  {
+    "type": "error",
+    "name": "ERC1967InvalidImplementation",
+    "inputs": [{"name": "implementation", "type": "address", "internalType": "address"}]
+  },
+  {
+    "type": "error",
+    "name": "ERC1967NonPayable",
+    "inputs": []
+  },
+  {
+    "type": "error",
+    "name": "FailedInnerCall",
+    "inputs": []
+  },
+  {
+    "type": "error",
+    "name": "InvalidInitialization",
+    "inputs": []
+  },
+  {
+    "type": "error",
+    "name": "NotInitializing",
+    "inputs": []
+  },
+  {
+    "type": "error",
+    "name": "OwnableInvalidOwner",
+    "inputs": [{"name": "owner", "type": "address", "internalType": "address"}]
+  },
+  {
+    "type": "error",
+    "name": "OwnableUnauthorizedAccount",
+    "inputs": [{"name": "account", "type": "address", "internalType": "address"}]
+  },
+  {
+    "type": "error",
+    "name": "ReentrancyGuardReentrantCall",
+    "inputs": []
+  },
+  {
+    "type": "error",
+    "name": "SafeERC20FailedOperation",
+    "inputs": [{"name": "token", "type": "address", "internalType": "address"}]
+  },
+  {
+    "type": "error",
+    "name": "UUPSUnauthorizedCallContext",
+    "inputs": []
+  },
+  {
+    "type": "error",
+    "name": "UUPSUnsupportedProxiableUUID",
+    "inputs": [{"name": "slot", "type": "bytes32", "internalType": "bytes32"}]
+  }
+]
